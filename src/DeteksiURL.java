@@ -13,13 +13,11 @@ public class DeteksiURL {
 
             String ipAddress;
 
-            // Jika input berupa URL
             if (alamat.startsWith("http://") || alamat.startsWith("https://")) {
                 URL url = new URL(alamat);
                 InetAddress inet = InetAddress.getByName(url.getHost());
                 ipAddress = inet.getHostAddress();
             } else {
-                // Jika langsung IP atau domain tanpa http
                 InetAddress inet = InetAddress.getByName(alamat);
                 ipAddress = inet.getHostAddress();
             }
@@ -33,7 +31,6 @@ public class DeteksiURL {
             String netID = "";
             String hostID = "";
 
-            // Menentukan kelas IP
             if (oktet1 >= 1 && oktet1 <= 126) {
                 kelas = "A";
                 netID = blok[0];
@@ -60,7 +57,6 @@ public class DeteksiURL {
                 System.out.println("Host ID: " + hostID);
             }
 
-            // Konversi ke biner
             System.out.println("\nKonversi Biner:");
             for (String b : blok) {
                 int angka = Integer.parseInt(b);
